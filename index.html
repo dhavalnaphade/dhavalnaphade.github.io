@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dhaval Naphade / Backend Architectural Terminal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#00dcfd",
+                        "on-primary-fixed": "#004820",
+                        "on-primary-container": "#004f24",
+                        "error-container": "#9f0519",
+                        "secondary-fixed": "#74fbbb",
+                        "tertiary-fixed": "#00dcfd",
+                        "on-surface": "#ffffff",
+                        "inverse-on-surface": "#565555",
+                        "on-secondary-fixed": "#00492f",
+                        "surface-variant": "#262626",
+                        "tertiary-dim": "#00cdec",
+                        "surface-bright": "#2c2c2c",
+                        "surface-container-low": "#131313",
+                        "on-error-container": "#ffa8a3",
+                        "tertiary": "#7ae6ff",
+                        "on-tertiary": "#005360",
+                        "secondary": "#74fbbb",
+                        "secondary-dim": "#65ecae",
+                        "surface-container-highest": "#262626",
+                        "on-tertiary-fixed-variant": "#005361",
+                        "on-secondary": "#005e3d",
+                        "secondary-fixed-dim": "#65ecae",
+                        "primary-container": "#13ea79",
+                        "on-surface-variant": "#adaaaa",
+                        "primary": "#3fff8b",
+                        "primary-fixed-dim": "#24f07e",
+                        "inverse-surface": "#fcf9f8",
+                        "surface-dim": "#0e0e0e",
+                        "surface": "#0e0e0e",
+                        "on-tertiary-container": "#004955",
+                        "on-primary": "#005d2c",
+                        "error-dim": "#d7383b",
+                        "primary-fixed": "#3fff8b",
+                        "tertiary-fixed-dim": "#00cdec",
+                        "on-secondary-container": "#e1ffeb",
+                        "error": "#ff716c",
+                        "inverse-primary": "#006e35",
+                        "surface-container-lowest": "#000000",
+                        "surface-container": "#1a1a1a",
+                        "on-secondary-fixed-variant": "#006945",
+                        "outline": "#767575",
+                        "surface-tint": "#3fff8b",
+                        "on-background": "#ffffff",
+                        "surface-container-high": "#20201f",
+                        "background": "#0e0e0e",
+                        "on-primary-fixed-variant": "#006832",
+                        "primary-dim": "#24f07e",
+                        "outline-variant": "#484847",
+                        "on-error": "#490006",
+                        "secondary-container": "#006c47",
+                        "on-tertiary-fixed": "#00343d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"],
+                        "mono": ["Space Mono", "monospace"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(38, 38, 38, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(72, 72, 71, 0.15);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(63, 255, 139, 0.02) 50%);
+            background-size: 100% 4px;
+        }
+        .tech-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(122, 230, 255, 0.05) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-tertiary/30 selection:text-tertiary">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/80 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="flex justify-between items-center px-6 py-4 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="text-lg font-mono font-bold text-tertiary tracking-tight">&lt; Dhaval Naphade /&gt;</span>
+<span class="hidden md:block px-2 py-0.5 text-[10px] bg-surface-container-highest border border-outline-variant text-tertiary-dim font-mono">STATUS: ONLINE</span>
+</div>
+<nav class="hidden md:flex items-center gap-6 font-headline tracking-tighter uppercase text-[11px] font-semibold">
+<a class="text-tertiary border-b-2 border-tertiary pb-1 hover:text-tertiary-dim transition-colors duration-300" href="#">STK/ARCH</a>
+<a class="text-zinc-500 hover:text-tertiary-dim transition-colors duration-300" href="#">SRC/CODE</a>
+<a class="text-zinc-500 hover:text-tertiary-dim transition-colors duration-300" href="#">DOC/LOGS</a>
+<div class="h-4 w-[1px] bg-outline-variant mx-1"></div>
+<div class="flex items-center gap-4">
+<a class="text-zinc-500 hover:text-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">hub</span></a>
+<a class="text-zinc-500 hover:text-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">account_circle</span></a>
+<a class="text-zinc-500 hover:text-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">alternate_email</span></a>
+</div>
+</nav>
+<div class="flex items-center gap-4">
+<button class="bg-tertiary text-on-tertiary px-4 py-1.5 font-headline font-bold text-[11px] rounded-lg active:scale-95 duration-150 transition-all uppercase tracking-wider">GET_ACCESS</button>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-screen-2xl mx-auto tech-grid">
+<!-- Hero: Minimal Terminal Interface -->
+<section class="py-6 flex flex-col md:flex-row gap-6 items-center">
+<div class="flex-1 glass-panel p-8 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<div class="flex items-center gap-2 mb-6">
+<div class="w-3 h-3 rounded-full bg-error-dim"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary-dim"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+<h1 class="font-headline text-4xl md:text-7xl font-extrabold tracking-tighter leading-none mb-4">
+                SYSTEM_ARCHITECTURE_<span class="text-tertiary">V4.0</span>
+</h1>
+<p class="font-headline text-on-surface-variant max-w-2xl text-lg uppercase tracking-widest font-medium">
+                Senior Backend Engineer specializing in high-concurrency systems &amp; distributed cloud logic.
+            </p>
+<div class="mt-8 flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-highest rounded border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary text-sm">cloud_sync</span>
+<span class="text-[10px] font-mono text-zinc-400">UPTIME: 99.9%</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-highest rounded border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary text-sm">data_object</span>
+<span class="text-[10px] font-mono text-zinc-400">COMMITS: 14.2k</span>
+</div>
+<a class="flex items-center gap-2 px-5 py-2 bg-tertiary/10 border border-tertiary/30 text-tertiary rounded-lg hover:bg-tertiary/20 transition-all group" href="#">
+<span class="material-symbols-outlined text-sm">link</span>
+<span class="text-xs font-headline font-bold uppercase tracking-tighter">BIO_LINKTREE</span>
+<span class="material-symbols-outlined text-xs group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="w-full md:w-80 h-full">
+<div class="h-full glass-panel rounded-xl p-6 flex flex-col justify-center items-center text-center">
+<div class="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-tertiary/20 p-1">
+<img alt="Professional portrait" class="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-500" data-alt="portrait of a focused male software engineer in a dark studio setting with soft cyan ambient light highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfM0r8K7olBVJqu5rqLYWjAXCRLilWi4QwggWhOxSDSQWeOiSoawkyIlMeLNcT9ncQ95lCPbOkR88kkkai8FHrKD2G85wfkJTT3ySLNJ05JRUJ__lQHr8JerlvUr2CsjX1DNzWCMVmjZrfKnDr1wVEvXOnU5hppl73rMGoJzcjZ9cczLBMeSApsrEsgW8v8kwXgv6djBSkBZ7YU4BFt8CIyFIYzUkDhT3syZ4Wz8YOjo5S0ScaVt2vfR1rMhqe84ZcQoWmV-YedaTp"/>
+</div>
+<h3 class="font-headline font-bold text-tertiary tracking-tighter text-lg uppercase">Dhaval Naphade</h3>
+<p class="text-[10px] text-zinc-500 uppercase tracking-widest font-mono">Lead System Architect</p>
+<div class="flex gap-4 mt-4">
+<a class="text-zinc-500 hover:text-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">hub</span></a>
+<a class="text-zinc-500 hover:text-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">account_circle</span></a>
+<a class="text-zinc-500 hover:text-tertiary transition-colors" href="#"><span class="material-symbols-outlined text-lg">alternate_email</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Content & Stack -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-4 pb-12">
+<!-- About / Philosophy -->
+<div class="md:col-span-7 glass-panel p-8 rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<h2 class="font-headline font-extrabold text-xl uppercase tracking-widest">PHILOSOPHY_STK</h2>
+</div>
+<p class="text-on-surface-variant leading-relaxed text-[15px]">
+                    Building backend systems is about the <span class="text-tertiary font-bold">poetry of logic</span>. I treat every microservice as a standalone cell in a larger organism. My approach prioritizes scalability without complexity, ensuring that data flows with minimal latency and maximum security. 
+                </p>
+</div>
+<div class="grid grid-cols-3 gap-4 mt-8">
+<div class="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant group hover:border-tertiary transition-all">
+<span class="material-symbols-outlined text-tertiary mb-3 block">speed</span>
+<h4 class="text-[10px] font-headline font-bold text-zinc-400 uppercase">LATENCY</h4>
+<p class="text-xs font-mono">&lt; 50ms</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant group hover:border-tertiary transition-all">
+<span class="material-symbols-outlined text-tertiary mb-3 block">security</span>
+<h4 class="text-[10px] font-headline font-bold text-zinc-400 uppercase">SECURITY</h4>
+<p class="text-xs font-mono">ZERO_TRUST</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded-lg border border-outline-variant group hover:border-tertiary transition-all">
+<span class="material-symbols-outlined text-tertiary mb-3 block">hub</span>
+<h4 class="text-[10px] font-headline font-bold text-zinc-400 uppercase">NODES</h4>
+<p class="text-xs font-mono">SCALABLE</p>
+</div>
+</div>
+</div>
+<!-- Technical Stack Small Grid -->
+<div class="md:col-span-5 glass-panel p-8 rounded-xl">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">memory</span>
+<h2 class="font-headline font-extrabold text-xl uppercase tracking-widest">TECH_STACK</h2>
+</div>
+<span class="text-[10px] font-mono text-zinc-600">v2.1.0</span>
+</div>
+<div class="space-y-6">
+<div>
+<span class="text-[10px] font-headline text-zinc-500 uppercase tracking-widest font-bold block mb-3">Languages</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">RUST</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">GO_LANG</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">PYTHON</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-tertiary border border-tertiary/30 rounded">TYPESCRIPT</span>
+</div>
+</div>
+<div>
+<span class="text-[10px] font-headline text-zinc-500 uppercase tracking-widest font-bold block mb-3">Infrastructure</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">KUBERNETES</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">DOCKER</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">AWS_EKS</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">TERRAFORM</span>
+</div>
+</div>
+<div>
+<span class="text-[10px] font-headline text-zinc-500 uppercase tracking-widest font-bold block mb-3">Data Layers</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">POSTGRES</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">REDIS_STACK</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">MONGODB</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-mono text-on-surface border border-outline-variant rounded">KAFKA</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Deployments / Projects -->
+<div class="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel rounded-xl overflow-hidden group border border-outline-variant hover:border-tertiary/40 transition-all duration-300">
+<div class="h-32 bg-surface-container-low relative">
+<img alt="Server room visualization" class="w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="dramatic wide shot of a high-tech data center with glowing blue and green server racks in a dark environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx9gNXcmsyU1KqaHtd0PBwm736WylgMJDZQkv6hfZ_ae3VV5Lv4pe35gs6d6w6gSTt-VURSQ-Ycv5z42PXZTxPQiCjP-EsyDUU2hOrLqbKAyCRZ3ek2HCHYQzlU8_MoUn8yuJQ57ZRARmh5BZsWTKtOTGK_vqoNo38-Eal41qTBw4BbAKskcLQs3fa60VCGOzcZaYZEoyLuaQhCJ6-gYmPEutsbdSFwIHycNfbGKcU0Qfzxl7C3inQGi1huspu35k7mwk0f0RwxJ2z"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="text-[9px] font-mono bg-tertiary text-on-tertiary px-2 py-0.5 rounded font-bold uppercase tracking-wider">PROJECT/01</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-headline font-bold text-lg uppercase tracking-tight">NEURAL_PROXY</h3>
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-tertiary transition-colors">open_in_new</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed font-medium">High-performance AI inference proxy built with Rust and Axum for millisecond latency scaling.</p>
+<ul class="mb-6 space-y-1.5">
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Optimized database queries by 40%
+                        </li>
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Implemented JWT authentication
+                        </li>
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Reduced cold start times by 65%
+                        </li>
+</ul>
+<div class="flex gap-2">
+<span class="text-[9px] font-mono text-tertiary font-bold">#RUST</span>
+<span class="text-[9px] font-mono text-tertiary font-bold">#WASM</span>
+<span class="text-[9px] font-mono text-tertiary font-bold">#REDIS</span>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden group border border-outline-variant hover:border-tertiary/40 transition-all duration-300">
+<div class="h-32 bg-surface-container-low relative">
+<img alt="Blockchain visualization" class="w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="abstract digital connection network with floating geometric nodes and lines in electric blue against black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvX1PMbPPw-pv2gL251orDrhw-7sG8SCLCYa81lEr5nRPj_FqSxGbekKEgiedsmtDodVumWyXLpneuks4riSwr0RD8989dCj01a5_SHCmv6Mnv6am2Big6-GQaxO8W63Da2XbplWwq8emixZhia613xI6phFqFrZwEmh_xS9GFwQGy2VS3tbObHSdVLou3FMI0CYwDA74FiJXcHyTYV3qVgMTvsIdVkRr0AHj27MgNlahZcuez0mkG4__avAXRGpq71h3tWFjOJpwY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="text-[9px] font-mono bg-tertiary text-on-tertiary px-2 py-0.5 rounded font-bold uppercase tracking-wider">PROJECT/02</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-headline font-bold text-lg uppercase tracking-tight">QUANTUM_LEDGER</h3>
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-tertiary transition-colors">open_in_new</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed font-medium">Immutable transaction engine with sub-second finality using Go-based consensus algorithms.</p>
+<ul class="mb-6 space-y-1.5">
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Achieved 10k transactions per second
+                        </li>
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Implemented custom Raft consensus
+                        </li>
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Zero-downtime ledger migration
+                        </li>
+</ul>
+<div class="flex gap-2">
+<span class="text-[9px] font-mono text-tertiary font-bold">#GO</span>
+<span class="text-[9px] font-mono text-tertiary font-bold">#GRPC</span>
+<span class="text-[9px] font-mono text-tertiary font-bold">#POSTGRES</span>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden group border border-outline-variant hover:border-tertiary/40 transition-all duration-300">
+<div class="h-32 bg-surface-container-low relative">
+<img alt="Global network" class="w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" data-alt="earth satellite view at night with glowing urban networks and digital data stream overlays in cool blue tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA01mkHsp5stRNBnRpoJM20jKQuoAB7JHr2gAHjXbK3M_cVWy2pbsq8N24nRV5oqXdiDFDu0mvBeZLKiHzNC93DxOwzOR8_OFpMIzPdhg4wmLEuGLWxc7PvqKcPNpIS98tZi4w2Lmm2Ix9lp5DtDkBrhN5V1SYJnZdc6rbh9OOTgrXwa8NF364KJ5PHgVOF5DVGabGxzOgCLUNWt_w7g5RaO5gSBq-o2D9KYOEUGZ0dombXMVTvNdLQea6XvuQblhskS8-5hvXe2NJe"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="text-[9px] font-mono bg-tertiary text-on-tertiary px-2 py-0.5 rounded font-bold uppercase tracking-wider">PROJECT/03</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-3">
+<h3 class="font-headline font-bold text-lg uppercase tracking-tight">FLUX_MESH</h3>
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-tertiary transition-colors">open_in_new</span>
+</div>
+<p class="text-xs text-on-surface-variant mb-4 leading-relaxed font-medium">Dynamic service mesh visualizer and traffic controller for complex K8s environments.</p>
+<ul class="mb-6 space-y-1.5">
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Real-time traffic anomaly detection
+                        </li>
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Automated canary deployments
+                        </li>
+<li class="text-[10px] text-zinc-400 flex items-center gap-2">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span>
+                            Centralized policy management
+                        </li>
+</ul>
+<div class="flex gap-2">
+<span class="text-[9px] font-mono text-tertiary font-bold">#K8S</span>
+<span class="text-[9px] font-mono text-tertiary font-bold">#ISTIO</span>
+<span class="text-[9px] font-mono text-tertiary font-bold">#PYTHON</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Work History: Condensed Timeline -->
+<div class="md:col-span-8 glass-panel p-8 rounded-xl">
+<div class="flex items-center gap-2 mb-10">
+<span class="material-symbols-outlined text-tertiary">history</span>
+<h2 class="font-headline font-extrabold text-xl uppercase tracking-widest">DEPLOYMENT_HISTORY</h2>
+</div>
+<div class="space-y-8 relative before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[1px] before:bg-outline-variant/50">
+<div class="relative pl-10 group">
+<div class="absolute left-0 top-1.5 w-4 h-4 bg-background border-2 border-tertiary rounded-full z-10 group-hover:scale-125 transition-transform shadow-[0_0_10px_rgba(122,230,255,0.4)]"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+<h4 class="font-headline font-bold text-on-surface tracking-tight uppercase">LEAD_ENGINEER @ NEXUS_CLOUD</h4>
+<span class="text-[10px] font-mono text-tertiary font-bold">2021 — PRESENT</span>
+</div>
+<p class="text-[13px] text-on-surface-variant leading-relaxed">Architecting multi-region distributed systems handling 50k+ req/sec. Implementing zero-trust security protocols across 200+ microservices.</p>
+</div>
+<div class="relative pl-10 group">
+<div class="absolute left-0 top-1.5 w-4 h-4 bg-background border-2 border-outline-variant rounded-full z-10 group-hover:border-tertiary transition-colors"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+<h4 class="font-headline font-bold text-on-surface tracking-tight uppercase">SR_BACKEND @ DATA_SYNC</h4>
+<span class="text-[10px] font-mono text-zinc-500 font-bold">2018 — 2021</span>
+</div>
+<p class="text-[13px] text-on-surface-variant leading-relaxed">Refactored legacy monolith into Go microservices, reducing infrastructure costs by 40% and increasing deployment frequency by 5x.</p>
+</div>
+<div class="relative pl-10 group">
+<div class="absolute left-0 top-1.5 w-4 h-4 bg-background border-2 border-outline-variant rounded-full z-10 group-hover:border-tertiary transition-colors"></div>
+<div class="flex flex-col md:flex-row md:justify-between md:items-start mb-2">
+<h4 class="font-headline font-bold text-on-surface tracking-tight uppercase">SYSTEMS_DEV @ CORE_LOGIC</h4>
+<span class="text-[10px] font-mono text-zinc-500 font-bold">2015 — 2018</span>
+</div>
+<p class="text-[13px] text-on-surface-variant leading-relaxed">Optimization of database indexing strategies for multi-terabyte datasets. Developed internal CI/CD tooling for automated load testing.</p>
+</div>
+</div>
+</div>
+<!-- Contact & Socials -->
+<div class="md:col-span-4 flex flex-col gap-4">
+<div class="glass-panel p-8 rounded-xl flex-1">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-tertiary">send</span>
+<h2 class="font-headline font-extrabold text-xl uppercase tracking-widest">ESTABLISH_LINK</h2>
+</div>
+<form class="space-y-5">
+<div>
+<label class="text-[9px] font-headline uppercase text-zinc-500 block mb-1.5 font-bold tracking-widest">Identity_Input</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-xs font-headline py-3 placeholder:text-zinc-700 transition-all" placeholder="NAME/ALIAS" type="text"/>
+</div>
+<div>
+<label class="text-[9px] font-headline uppercase text-zinc-500 block mb-1.5 font-bold tracking-widest">Address_Input</label>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-xs font-headline py-3 placeholder:text-zinc-700 transition-all" placeholder="EMAIL@DOMAIN.COM" type="email"/>
+</div>
+<div>
+<label class="text-[9px] font-headline uppercase text-zinc-500 block mb-1.5 font-bold tracking-widest">Payload_Data</label>
+<textarea class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant focus:ring-0 focus:border-tertiary text-xs font-headline py-3 placeholder:text-zinc-700 transition-all" placeholder="SPECIFY_PROJECT_REQUIREMENTS..." rows="3"></textarea>
+</div>
+<button class="w-full bg-tertiary/10 border border-tertiary/40 text-tertiary font-headline font-bold text-xs py-4 rounded-lg hover:bg-tertiary hover:text-on-tertiary transition-all active:scale-95 uppercase tracking-widest">TRANSMIT_SIGNAL</button>
+</form>
+</div>
+<div class="glass-panel p-5 rounded-xl flex justify-around items-center">
+<a class="group" href="#" title="GitHub">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-tertiary transition-colors text-2xl">hub</span>
+</a>
+<a class="group" href="#" title="LinkedIn">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-tertiary transition-colors text-2xl">account_circle</span>
+</a>
+<a class="group" href="#" title="Medium">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-tertiary transition-colors text-2xl">article</span>
+</a>
+<a class="group" href="#" title="Email">
+<span class="material-symbols-outlined text-zinc-500 group-hover:text-tertiary transition-colors text-2xl">alternate_email</span>
+</a>
+</div>
+</div>
+<!-- System Terminal / Fun Stats -->
+<div class="md:col-span-12 glass-panel p-6 rounded-xl overflow-hidden relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-tertiary/30 to-transparent"></div>
+<div class="flex flex-col md:flex-row gap-8 items-stretch">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-tertiary text-xl">terminal</span>
+<h2 class="font-headline font-extrabold text-base uppercase tracking-[0.2em]">SYS_RUNTIME_LOGS</h2>
+<div class="ml-auto flex gap-1.5">
+<div class="w-2 h-2 rounded-full bg-zinc-800"></div>
+<div class="w-2 h-2 rounded-full bg-zinc-800"></div>
+<div class="w-2 h-2 rounded-full bg-tertiary-dim shadow-[0_0_5px_rgba(0,220,253,0.5)]"></div>
+</div>
+</div>
+<div class="bg-black/60 rounded border border-outline-variant/30 p-4 font-mono text-[11px] leading-relaxed h-40 overflow-hidden flex flex-col justify-end">
+<div class="space-y-1.5">
+<p class="text-zinc-600">[08:42:11] INITIALIZING_BRAIN_BUFFER...</p>
+<p class="text-zinc-600">[08:42:15] SCANNING_COFFEE_RESERVOIR... <span class="text-tertiary">STABLE</span></p>
+<p class="text-zinc-600">[09:01:04] DEPLOYING_SARCASM_API_V2.1</p>
+<p class="text-zinc-400">&gt; LOC_WRITTEN: 1,240,432 (AND_COUNTING)</p>
+<p class="text-zinc-400">&gt; CURRENT_MOOD: <span class="text-primary">"OPTIMIZED"</span></p>
+<p class="text-tertiary flex items-center gap-1">
+<span class="text-white">&gt;</span> SYSTEM_STATUS: <span class="typing-text">READY_FOR_DEPLOYMENT</span><span class="w-2 h-3 bg-tertiary inline-block cursor-blink"></span>
+</p>
+</div>
+</div>
+</div>
+<div class="md:w-72 flex flex-col gap-4">
+<h3 class="text-[10px] font-headline font-bold text-zinc-500 uppercase tracking-widest flex items-center gap-2">
+<span class="w-4 h-[1px] bg-zinc-700"></span> RESOURCE_METRICS
+                        </h3>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-zinc-400 uppercase">Coffee_Level</span>
+<span class="text-tertiary">85%</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full shadow-[0_0_8px_rgba(122,230,255,0.6)]" style="width: 85%"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-zinc-400 uppercase">Debug_Time</span>
+<span class="text-error">404_ERR</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error-dim rounded-full" style="width: 98%"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mt-4">
+<div class="p-3 bg-surface-container-lowest rounded border border-outline-variant/40">
+<p class="text-[9px] font-mono text-zinc-500 uppercase leading-none mb-2">Refactors</p>
+<p class="text-sm font-bold font-headline text-tertiary tracking-tighter">∞_LIMIT</p>
+</div>
+<div class="p-3 bg-surface-container-lowest rounded border border-outline-variant/40">
+<p class="text-[9px] font-mono text-zinc-500 uppercase leading-none mb-2">Tab_Usage</p>
+<p class="text-sm font-bold font-headline text-tertiary tracking-tighter">124_PRO</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Anchor -->
+<footer class="bg-[#0e0e0e] w-full border-t border-zinc-900 mt-12">
+<div class="flex flex-col justify-between items-center px-8 py-12 gap-8 w-full max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
+<div class="flex flex-col md:flex-row items-center gap-4">
+<span class="text-tertiary font-mono font-bold text-lg">&lt; Dhaval Naphade /&gt;</span>
+<span class="text-zinc-800 text-sm hidden md:block">|</span>
+<p class="font-headline text-[10px] tracking-widest uppercase text-zinc-600 font-bold">©2024 ARCHITECTURAL_TERMINAL.ALL_RIGHTS_RESERVED.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 font-headline text-[10px] tracking-widest uppercase font-bold">
+<a class="text-zinc-600 hover:text-tertiary transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">hub</span> GITHUB
+        </a>
+<a class="text-zinc-600 hover:text-tertiary transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">account_circle</span> LINKEDIN
+        </a>
+<a class="text-zinc-600 hover:text-tertiary transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">article</span> MEDIUM
+        </a>
+<a class="text-zinc-600 hover:text-tertiary transition-all duration-200 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">description</span> CV_DL
+        </a>
+</div>
+</div>
+<div class="w-full overflow-hidden text-center">
+<h2 class="font-headline font-[900] text-[15vw] leading-[0.8] tracking-tighter text-white uppercase opacity-[0.03] select-none pointer-events-none md:mt-12 mb-4">
+        Dhaval Naphade
+    </h2>
+</div>
+</div>
+</footer>
+</body></html>
